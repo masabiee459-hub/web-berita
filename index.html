@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechVerse - Berita Teknologi Masa Kini</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        .news-card {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .news-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 20px -5px rgba(6, 182, 212, 0.15);
+        }
+
+        .image-zoom {
+            overflow: hidden;
+        }
+
+        .image-zoom img {
+            transition: transform 0.5s ease;
+        }
+
+        .image-zoom:hover img {
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+
+<body class="bg-gray-900 text-gray-100 font-sans min-h-screen flex flex-col">
+
+    <!-- NAVBAR -->
+    <nav class="bg-gray-800 border-b border-gray-700 sticky top-0 z-50 shadow-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-between h-16 items-center">
+
+            <div class="flex items-center space-x-2">
+                <i class="fa-solid fa-bolt text-cyan-400 text-2xl"></i>
+                <span class="text-xl font-extrabold tracking-wider bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent">
+                    TECHVERSE
+                </span>
+            </div>
+
+            <div class="hidden md:flex space-x-4" id="category-menu">
+                <button onclick="filterBerita('Semua')" class="px-3 py-2 rounded-md text-sm font-medium bg-cyan-500 text-gray-900">
+                    Semua
+                </button>
+
+                <button onclick="filterBerita('AI & Robots')" class="px-3 py-2 rounded-md text-sm font-medium text-gray-300 hover:bg-gray-700">
+                    AI & Robots
+                </button>
+
+                <button onclick="filterBerita('Gadget')" class="px-3 py-2 rounded-md text-sm font-medium text-gray-300 hover:bg-gray-700">
+                    Gadget
+                </button>
+
+                <button onclick="filterBerita('Cybersecurity')" class="px-3 py-2 rounded-md text-sm font-medium text-gray-300 hover:bg-gray-700">
+                    Cybersecurity
+                </button>
+            </div>
+
+        </div>
+    </nav>
+
+    <!-- MAIN -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+
+        <!-- HERO -->
+        <section class="mb-12 bg-gray-800 rounded-2xl border border-gray-700 overflow-hidden shadow-xl grid md:grid-cols-2 gap-6 items-center">
+
+            <div class="h-64 md:h-full w-full bg-cover bg-center min-h-[300px]"
+                style="background-image:url('https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=800&auto=format&fit=crop&q=60');">
+            </div>
+
+            <div class="p-6 md:p-8 space-y-4">
+                <span class="inline-block bg-cyan-500/10 text-cyan-400 text-xs px-2 py-1 rounded-full">
+                    Headline Utama
+                </span>
+
+                <h1 class="text-2xl md:text-4xl font-bold">
+                    Menjelajahi Era Web 3.0 dan Masa Depan Artificial Intelligence di Tahun 2026
+                </h1>
+
+                <p class="text-gray-400">
+                    Perkembangan teknologi kecerdasan buatan melesat jauh lebih cepat dari prediksi manusia.
+                </p>
+
+                <div class="text-xs text-gray-500">
+                    Oleh Redaksi • Juni 2026
+                </div>
+            </div>
+
+        </section>
+
+        <!-- BERITA -->
+        <section>
+
+            <div class="flex items-center justify-between border-b border-gray-700 pb-3 mb-6">
+                <h2 class="text-xl font-bold">
+                    <i class="fa-solid fa-newspaper text-cyan-400"></i>
+                    Berita Terkini (<span id="category-title">Semua</span>)
+                </h2>
+            </div>
+
+            <div id="news-container" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-gray-900 border-t border-gray-800 text-gray-500 text-sm py-6 mt-12 text-center">
+        <p>&copy; 2026 TechVerse - Dibuat oleh:
+            <span class="text-cyan-400 font-semibold">Nama Siswa / Kelas</span>
+        </p>
+
+        <p class="text-xs text-gray-600 mt-1">
+            Ujian Praktik Kejuruan SMK Al-Muhajirin
+        </p>
+    </footer>
+
+    <script>
+        const dataBerita = [
+            {
+                id: 1,
+                judul: "Model AI Terbaru 2026 Mampu Memahami Konteks Emosi Manusia",
+                kategori: "AI & Robots",
+                deskripsi: "Generasi baru kecerdasan buatan kini mampu memahami emosi pengguna secara real-time.",
+                gambar: "https://images.unsplash.com/photo-1677442136019-21780efad99a?w=600&auto=format&fit=crop&q=60",
+                waktu: "10 Menit yang lalu"
+            },
+            {
+                id: 2,
+                judul: "Smartphone Lipat Generasi Baru Resmi Dirilis",
+                kategori: "Gadget",
+                deskripsi: "Perangkat terbaru hadir dengan baterai lebih awet dan layar yang lebih kuat.",
+                gambar: "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=600&auto=format&fit=crop&q=60",
+                waktu: "2 Jam yang lalu"
+            },
+            {
+                id: 3,
+                judul: "Serangan Ransomware Skala Besar Berhasil Dilumpuhkan",
+                kategori: "Cybersecurity",
+                deskripsi: "Kolaborasi global berhasil memblokir serangan siber berbahaya yang menargetkan cloud publik.",
+                gambar: "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=600&auto=format&fit=crop&q=60",
+                waktu: "1 Hari yang lalu"
+            },
+            {
+                id: 4,
+                judul: "Robot Humanoid Mulai Dipekerjakan di Gudang Logistik",
+                kategori: "AI & Robots",
+                deskripsi: "Robot humanoid mampu menghemat waktu pemindahan barang hingga 40%.",
+                gambar: "https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=600&auto=format&fit=crop&q=60",
+                waktu: "2 Hari yang lalu"
+            },
+            {
+                id: 5,
+                judul: "Teknologi Enkripsi Kuantum Diklaim Mustahil Ditembus Hacker",
+                kategori: "Cybersecurity",
+                deskripsi: "Standar keamanan baru berbasis kriptografi kuantum mulai diterapkan.",
+                gambar: "https://images.unsplash.com/photo-1563986768609-322da13575f3?w=600&auto=format&fit=crop&q=60",
+                waktu: "3 Hari yang lalu"
+            }
+        ];
+
+        function renderBerita(beritaDisaring) {
+            const container = document.getElementById("news-container");
+            container.innerHTML = "";
+
+            if (beritaDisaring.length === 0) {
+                container.innerHTML =
+                    '<p class="col-span-full text-center text-gray-500 py-12">Tidak ada berita dalam kategori ini.</p>';
+                return;
+            }
+
+            beritaDisaring.forEach(berita => {
+                container.innerHTML += `
+                <article class="news-card bg-gray-800 rounded-xl border border-gray-700 overflow-hidden flex flex-col shadow-md">
+
+                    <div class="image-zoom h-48 w-full bg-gray-700">
+                        <img src="${berita.gambar}" alt="${berita.judul}" class="w-full h-full object-cover">
+                    </div>
+
+                    <div class="p-5 flex-grow flex flex-col justify-between">
+
+                        <div>
+                            <span class="inline-block bg-cyan-500/10 text-cyan-400 text-xs px-2 py-1 rounded-full mb-2">
+                                ${berita.kategori}
+                            </span>
+
+                            <h3 class="text-lg font-bold mb-2">
+                                ${berita.judul}
+                            </h3>
+
+                            <p class="text-gray-400 text-sm">
+                                ${berita.deskripsi}
+                            </p>
+                        </div>
+
+                        <div class="text-xs text-gray-500 flex justify-between mt-4 pt-3 border-t border-gray-700">
+                            <span>
+                                <i class="fa-regular fa-clock"></i>
+                                ${berita.waktu}
+                            </span>
+
+                            <span class="text-cyan-400">
+                                Baca Selengkapnya →
+                            </span>
+                        </div>
+
+                    </div>
+
+                </article>
+                `;
+            });
+        }
+
+        function filterBerita(kategori) {
+            document.getElementById("category-title").innerText = kategori;
+
+            if (kategori === "Semua") {
+                renderBerita(dataBerita);
+            } else {
+                const hasilFilter = dataBerita.filter(
+                    berita => berita.kategori === kategori
+                );
+
+                renderBerita(hasilFilter);
+            }
+
+            const tombolNavigasi = document.querySelectorAll("#category-menu button");
+
+            tombolNavigasi.forEach(tombol => {
+                if (tombol.innerText.trim() === kategori) {
+                    tombol.className =
+                        "px-3 py-2 rounded-md text-sm font-medium bg-cyan-500 text-gray-900";
+                } else {
+                    tombol.className =
+                        "px-3 py-2 rounded-md text-sm font-medium text-gray-300 hover:bg-gray-700";
+                }
+            });
+        }
+
+        document.addEventListener("DOMContentLoaded", () => {
+            renderBerita(dataBerita);
+        });
+    </script>
+
+</body>
+</html>
